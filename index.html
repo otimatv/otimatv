@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTIMA TV – O Futuro da Sua TV Chegou</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-deep:    #06060f;
+    --bg-dark:    #0b0b18;
+    --bg-card:    rgba(255,255,255,0.035);
+    --purple:     #7c3aed;
+    --purple-mid: #9b6cf7;
+    --purple-bright: #c4b5fd;
+    --cyan:       #06b6d4;
+    --cyan-bright:#67e8f9;
+    --gold:       #f59e0b;
+    --gold-bright:#fcd34d;
+    --white:      #f1f5f9;
+    --muted:      rgba(241,245,249,0.5);
+    --border:     rgba(124,58,237,0.18);
+    --border-h:   rgba(124,58,237,0.45);
+    --font-head:  'Syne', sans-serif;
+    --font-body:  'DM Sans', sans-serif;
+    --radius-lg:  24px;
+    --radius-md:  16px;
+    --radius-sm:  10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    padding: 1rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(6,6,15,0.8);
+    backdrop-filter: blur(20px) saturate(1.4);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 0.7rem 2.5rem; }
+  .logo {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.45rem;
+    letter-spacing: 3px;
+    background: linear-gradient(100deg, var(--purple-bright) 0%, var(--cyan-bright) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--cyan);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px var(--cyan);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple) 0%, var(--cyan) 100%);
+    color: #fff;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 20px rgba(124,58,237,0.4);
+  }
+  .nav-cta:hover { opacity: 0.9; transform: scale(1.04); box-shadow: 0 0 35px rgba(124,58,237,0.65); }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 1.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .orb-1 { width: 600px; height: 600px; top: -150px; left: -100px; background: radial-gradient(circle, rgba(124,58,237,0.22) 0%, transparent 70%); animation: drift1 12s ease-in-out infinite alternate; }
+  .orb-2 { width: 500px; height: 500px; bottom: -100px; right: -80px; background: radial-gradient(circle, rgba(6,182,212,0.18) 0%, transparent 70%); animation: drift2 14s ease-in-out infinite alternate; }
+  .orb-3 { width: 300px; height: 300px; top: 40%; left: 60%; background: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%); animation: drift1 9s ease-in-out infinite alternate; }
+  @keyframes drift1 { from{transform:translate(0,0) scale(1)} to{transform:translate(60px,40px) scale(1.1)} }
+  @keyframes drift2 { from{transform:translate(0,0) scale(1)} to{transform:translate(-40px,-50px) scale(1.08)} }
+  .grid-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: linear-gradient(rgba(124,58,237,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 50px;
+    padding: 0.42rem 1.3rem;
+    font-size: 0.73rem; font-weight: 600; letter-spacing: 2px;
+    color: var(--purple-bright); text-transform: uppercase;
+    margin-bottom: 2rem; backdrop-filter: blur(8px);
+  }
+  .badge-dot { width: 7px; height: 7px; background: var(--cyan); border-radius: 50%; box-shadow: 0 0 8px var(--cyan); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.35;transform:scale(0.65)} }
+  h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(2.4rem, 6.5vw, 4.6rem); line-height: 1.05; margin-bottom: 1.4rem; letter-spacing: -1.5px; }
+  .gradient-text {
+    background: linear-gradient(95deg, var(--purple-bright) 0%, var(--cyan-bright) 55%, var(--gold-bright) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-size: 200% auto; animation: shimmer 5s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: 200% center; } }
+  .hero-sub { font-size: clamp(1rem, 2.2vw, 1.18rem); color: var(--muted); max-width: 580px; margin: 0 auto 2.8rem; font-weight: 300; line-height: 1.8; }
+  .hero-sub strong { color: var(--cyan-bright); font-weight: 600; }
+  .btn-hero {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    background: linear-gradient(135deg, var(--purple) 0%, #5b21b6 40%, var(--cyan) 100%);
+    color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 1rem; letter-spacing: 0.5px;
+    padding: 1.05rem 2.8rem; border: none; border-radius: 50px; cursor: pointer; text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 0 40px rgba(124,58,237,0.55), 0 6px 24px rgba(0,0,0,0.5);
+    position: relative; overflow: hidden;
+  }
+  .btn-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%); }
+  .btn-hero:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 60px rgba(124,58,237,0.75), 0 12px 36px rgba(0,0,0,0.6); }
+  .hero-devices { display: flex; justify-content: center; gap: 0.5rem; margin-top: 2.8rem; flex-wrap: wrap; }
+  .device-tag { font-size: 0.72rem; font-weight: 500; color: rgba(241,245,249,0.45); border: 1px solid rgba(255,255,255,0.08); border-radius: 50px; padding: 0.32rem 1rem; transition: border-color 0.2s, color 0.2s; }
+  .device-tag:hover { border-color: rgba(124,58,237,0.4); color: var(--purple-bright); }
+  .scroll-indicator { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; opacity: 0.4; animation: bob 2.5s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+  .scroll-indicator span { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); font-family: var(--font-head); }
+  .scroll-arrow { width: 18px; height: 18px; border-right: 1.5px solid var(--purple-bright); border-bottom: 1.5px solid var(--purple-bright); transform: rotate(45deg); }
+
+  section { padding: 5.5rem 1.5rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.68rem; font-family: var(--font-head); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.9rem; }
+  .section-label::before { content: ''; width: 20px; height: 1.5px; background: var(--cyan); display: inline-block; }
+  .section-title { font-family: var(--font-head); font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.5px; }
+  .section-sub { font-size: 1rem; color: var(--muted); max-width: 520px; line-height: 1.75; }
+
+  .stats-section { background: var(--bg-dark); }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+  .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.2rem 1.5rem; text-align: center; backdrop-filter: blur(12px); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; }
+  .stat-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1.5px; background: linear-gradient(90deg, transparent, var(--purple-mid), transparent); opacity: 0; transition: opacity 0.3s; }
+  .stat-card:hover { transform: translateY(-6px); border-color: var(--border-h); box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(124,58,237,0.12); }
+  .stat-card:hover::after { opacity: 1; }
+  .stat-icon { font-size: 2.4rem; margin-bottom: 1rem; display: block; }
+  .stat-number { font-family: var(--font-head); font-size: 2.6rem; font-weight: 800; background: linear-gradient(90deg, var(--purple-bright), var(--cyan-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: block; line-height: 1; margin-bottom: 0.6rem; letter-spacing: -1px; }
+  .stat-label { font-size: 0.87rem; color: var(--muted); font-weight: 400; }
+
+  .pricing-section { background: var(--bg-deep); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-top: 3rem; align-items: start; }
+  .price-card { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.2rem 1.75rem; text-align: center; backdrop-filter: blur(14px); transition: transform 0.3s, border-color 0.3s; position: relative; }
+  .price-card:hover { transform: translateY(-6px); border-color: var(--border-h); }
+  .price-card.featured { background: linear-gradient(155deg, rgba(124,58,237,0.15), rgba(6,182,212,0.07)); border: 1.5px solid var(--purple); box-shadow: 0 0 50px rgba(124,58,237,0.22), 0 24px 70px rgba(0,0,0,0.45); transform: scale(1.04); }
+  .price-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+  .badge-popular { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, var(--gold), #f97316); color: #1a0a00; font-family: var(--font-head); font-size: 0.65rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 0.32rem 1.2rem; border-radius: 50px; white-space: nowrap; box-shadow: 0 4px 16px rgba(245,158,11,0.4); }
+  .plan-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+  .plan-name { font-family: var(--font-head); font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 0.2rem; }
+  .plan-duration { font-size: 0.75rem; color: rgba(255,255,255,0.28); margin-bottom: 1.6rem; }
+  .plan-price { font-family: var(--font-head); font-weight: 800; margin-bottom: 0.25rem; }
+  .plan-price .currency { font-size: 1.1rem; vertical-align: top; margin-top: 0.5rem; display: inline-block; color: var(--muted); }
+  .plan-price .amount { font-size: 3.2rem; line-height: 1; letter-spacing: -2px; }
+  .plan-price.gold .amount { background: linear-gradient(90deg, var(--gold), var(--gold-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .plan-monthly { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-bottom: 1.8rem; }
+  .plan-features { list-style: none; text-align: left; margin-bottom: 1.8rem; }
+  .plan-features li { font-size: 0.86rem; color: var(--muted); padding: 0.38rem 0; display: flex; align-items: center; gap: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .plan-features li:last-child { border-bottom: none; }
+  .plan-features li::before { content: '✓'; color: var(--cyan-bright); font-weight: 700; font-size: 0.8rem; flex-shrink: 0; width: 18px; height: 18px; background: rgba(6,182,212,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .btn-plan { display: block; width: 100%; padding: 0.9rem; border-radius: 50px; font-family: var(--font-head); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; text-decoration: none; text-align: center; cursor: pointer; border: none; transition: opacity 0.2s, transform 0.2s; }
+  .btn-plan:hover { opacity: 0.88; transform: scale(1.02); }
+  .btn-plan-outline { background: transparent; border: 1px solid rgba(124,58,237,0.35); color: var(--purple-bright); }
+  .btn-plan-outline:hover { background: rgba(124,58,237,0.08); }
+  .btn-plan-solid { background: linear-gradient(135deg, var(--gold) 0%, #f97316 100%); color: #0a0500; box-shadow: 0 4px 20px rgba(245,158,11,0.35); }
+
+  .test-section { background: var(--bg-dark); }
+  .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+  .test-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.8rem; backdrop-filter: blur(10px); transition: border-color 0.2s, transform 0.2s; }
+  .test-card:hover { border-color: var(--border-h); transform: translateY(-3px); }
+  .stars { color: var(--gold-bright); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 3px; }
+  .test-text { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.4rem; font-style: italic; position: relative; padding-left: 1rem; }
+  .test-text::before { content: '"'; position: absolute; left: -2px; top: -8px; font-size: 3rem; color: rgba(124,58,237,0.2); font-family: var(--font-head); line-height: 1; }
+  .test-author { display: flex; align-items: center; gap: 0.75rem; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; font-size: 0.88rem; flex-shrink: 0; }
+  .avatar-1 { background: linear-gradient(135deg, var(--purple), #4f46e5); }
+  .avatar-2 { background: linear-gradient(135deg, var(--cyan), #0ea5e9); color: #001f2e; }
+  .avatar-3 { background: linear-gradient(135deg, var(--gold), #f97316); color: #1a0800; }
+  .author-name { font-size: 0.9rem; font-weight: 600; font-family: var(--font-head); }
+  .author-loc { font-size: 0.76rem; color: var(--muted); margin-top: 0.1rem; }
+
+  .cdi-section { background: var(--bg-deep); }
+  .cdi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; margin-top: 3rem; }
+  @media (max-width: 720px) { .cdi-grid { grid-template-columns: 1fr; } }
+  .cdi-visual { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem 1.75rem; position: relative; overflow: hidden; }
+  .cdi-visual::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1.5px; background: linear-gradient(90deg, var(--purple), var(--cyan)); }
+  .chart-label { font-size: 0.68rem; font-family: var(--font-head); font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 1.4rem; }
+  .cdi-bar-row { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1rem; }
+  .cdi-bar-label { font-size: 0.76rem; color: var(--muted); width: 108px; flex-shrink: 0; text-align: right; font-weight: 500; }
+  .cdi-bar-track { flex: 1; background: rgba(255,255,255,0.06); border-radius: 10px; height: 9px; overflow: hidden; }
+  .cdi-bar-fill { height: 100%; border-radius: 10px; }
+  .cdi-val { font-size: 0.76rem; color: var(--white); font-weight: 700; width: 44px; text-align: right; font-family: var(--font-head); }
+  .bar-bad { background: linear-gradient(90deg, #ef4444, #b91c1c); width: 60%; }
+  .bar-good { background: linear-gradient(90deg, var(--purple-mid), var(--cyan)); width: 98%; }
+  .bar-bad-2 { background: linear-gradient(90deg, #ef4444, #b91c1c); width: 82%; }
+  .bar-good-2 { background: linear-gradient(90deg, var(--purple-mid), var(--cyan)); width: 4%; }
+  .chart-divider { height: 1px; background: var(--border); margin: 1.6rem 0; }
+  .cdi-legend { display: flex; gap: 1.5rem; margin-top: 1.4rem; font-size: 0.74rem; color: var(--muted); }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 0.4rem; vertical-align: middle; }
+  .cdi-features { display: flex; flex-direction: column; gap: 1rem; }
+  .cdi-feat { display: flex; gap: 1rem; align-items: flex-start; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; transition: border-color 0.2s, transform 0.2s; }
+  .cdi-feat:hover { border-color: var(--border-h); transform: translateX(4px); }
+  .feat-icon-wrap { width: 46px; height: 46px; flex-shrink: 0; border-radius: 12px; background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+  .feat-text h4 { font-size: 0.93rem; font-weight: 700; margin-bottom: 0.3rem; font-family: var(--font-head); }
+  .feat-text p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+  .devices-section { background: var(--bg-dark); }
+  .devices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 3rem; }
+  .device-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.6rem 1rem; text-align: center; transition: border-color 0.25s, transform 0.25s, background 0.25s; cursor: default; }
+  .device-card:hover { border-color: var(--purple-mid); transform: translateY(-4px); background: rgba(124,58,237,0.06); }
+  .device-card .d-icon { font-size: 2rem; margin-bottom: 0.55rem; display: block; }
+  .device-card span { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+  .cta-final { text-align: center; background: linear-gradient(135deg, rgba(124,58,237,0.1) 0%, rgba(6,182,212,0.05) 100%); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .cta-final::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 90% at 50% 50%, rgba(124,58,237,0.09) 0%, transparent 70%); }
+  .cta-final .container { position: relative; z-index: 2; }
+  .cta-final h2 { font-family: var(--font-head); font-size: clamp(1.9rem, 4.5vw, 3.2rem); font-weight: 800; margin-bottom: 1rem; line-height: 1.15; letter-spacing: -0.5px; }
+  .cta-final p { font-size: 1rem; color: var(--muted); margin-bottom: 2.2rem; max-width: 460px; margin-left: auto; margin-right: auto; }
+  .cta-meta { margin-top: 1.5rem; font-size: 0.78rem; color: rgba(255,255,255,0.25); display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .cta-meta span { display: flex; align-items: center; gap: 0.35rem; }
+
+  footer { background: var(--bg-deep); border-top: 1px solid rgba(124,58,237,0.1); padding: 3rem 1.5rem; text-align: center; }
+  .footer-logo { font-family: var(--font-head); font-weight: 800; font-size: 1.8rem; letter-spacing: 4px; background: linear-gradient(90deg, var(--purple-bright), var(--cyan-bright)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+  .footer-tagline { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; font-style: italic; }
+  .footer-contact a { color: var(--cyan-bright); text-decoration: none; font-size: 1rem; font-weight: 600; font-family: var(--font-head); transition: color 0.2s; }
+  .footer-contact a:hover { color: var(--white); }
+  .footer-bottom { margin-top: 2rem; font-size: 0.72rem; color: rgba(255,255,255,0.15); }
+
+  .whatsapp-float { position: fixed; bottom: 2rem; right: 1.5rem; z-index: 999; background: #25d366; width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 24px rgba(37,211,102,0.55); text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; animation: float-bounce 3.5s ease-in-out infinite; }
+  .whatsapp-float:hover { transform: scale(1.12) !important; box-shadow: 0 8px 36px rgba(37,211,102,0.75); animation: none; }
+  @keyframes float-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+  .whatsapp-float svg { width: 32px; height: 32px; fill: #fff; }
+
+  .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 640px) {
+    nav { padding: 0.8rem 1.2rem; }
+    .logo { font-size: 1.15rem; }
+    .nav-cta { font-size: 0.7rem; padding: 0.5rem 1.1rem; }
+    section { padding: 3.5rem 1rem; }
+    .price-card.featured { transform: none; }
+    .price-card.featured:hover { transform: translateY(-6px); }
+    h1 { letter-spacing: -0.5px; }
+    .cta-meta { flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo"><span class="logo-dot"></span>OTIMA TV</div>
+  <a href="https://wa.me/5516994519479?text=Ol%C3%A1!%20Vi%20o%20site%20da%20OTIMA%20TV%20e%20quero%20o%20meu%20acesso%20agora." target="_blank" class="nav-cta">ASSINAR AGORA</a>
+</nav>
+
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span> Tecnologia CDI Anti-Interrupções</div>
+    <h1>OTIMA TV:<br><span class="gradient-text">O Futuro da Sua TV</span><br>Chegou.</h1>
+    <p class="hero-sub">Diga adeus aos travamentos com o nosso exclusivo <strong>Sistema CDI Anti-Interrupções</strong>. O entretenimento que você merece, sem limites.</p>
+    <a href="https://wa.me/5516994519479?text=Ol%C3%A1!%20Vi%20o%20site%20da%20OTIMA%20TV%20e%20quero%20o%20meu%20acesso%20agora." target="_blank" class="btn-hero">▶&nbsp; QUERO TESTAR AGORA</a>
+    <div class="hero-devices">
+      <span class="device-tag">📺 Smart TV</span>
+      <span class="device-tag">📱 Celular</span>
+      <span class="device-tag">💻 Computador</span>
+      <span class="device-tag">🎮 Fire Stick</span>
+      <span class="device-tag">📡 MAG Box</span>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Rolar</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0">
+      <div class="section-label">O QUE VOCÊ RECEBE</div>
+      <h2 class="section-title">Conteúdo Ilimitado <span class="gradient-text">para Toda a Família</span></h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card fade-up"><span class="stat-icon">📺</span><span class="stat-number">+1.600</span><span class="stat-label">Canais FDH & 4K</span></div>
+      <div class="stat-card fade-up fade-up-delay-1"><span class="stat-icon">🎬</span><span class="stat-number">+10.000</span><span class="stat-label">Filmes · Lançamentos & Clássicos</span></div>
+      <div class="stat-card fade-up fade-up-delay-2"><span class="stat-icon">🎭</span><span class="stat-number">+5.000</span><span class="stat-label">Séries · Atualização Semanal</span></div>
+      <div class="stat-card fade-up fade-up-delay-3"><span class="stat-icon">⚡</span><span class="stat-number">99,9%</span><span class="stat-label">Uptime · Servidores Dedicados</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label">ESCOLHA SEU PLANO</div>
+      <h2 class="section-title">Preços <span class="gradient-text">Que Cabem no Seu Bolso</span></h2>
+      <p class="section-sub" style="margin:0 auto">Sem fidelidade, sem taxa de cancelamento. Assine agora e comece a assistir em minutos.</p>
+    </div>
+    <div class="pricing-grid fade-up">
+
+      <div class="price-card">
+        <span class="plan-icon">🌙</span>
+        <div class="plan-name">Mensal</div>
+        <div class="plan-duration">30 dias de acesso</div>
+        <div class="plan-price"><span class="currency">R$</span><span class="amount">25</span></div>
+        <div class="plan-monthly">R$ 25,00 / mês</div>
+        <ul class="plan-features">
+          <li>Todos os canais FDH & 4K</li>
+          <li>Filmes e Séries completas</li>
+          <li>Suporte via WhatsApp</li>
+          <li>1 tela simultânea</li>
+        </ul>
+        <a href="https://wa.me/5516994519479?text=Ol%C3%A1!%20Vi%20o%20site%20da%20OTIMA%20TV%20e%20quero%20o%20plano%20Mensal%20de%20R%24%2025%2C00." target="_blank" class="btn-plan btn-plan-outline">ASSINAR AGORA</a>
+      </div>
+
+      <div class="price-card">
+        <span class="plan-icon">⭐</span>
+        <div class="plan-name">Bimestral</div>
+        <div class="plan-duration">60 dias de acesso</div>
+        <div class="plan-price"><span class="currency">R$</span><span class="amount">45</span></div>
+        <div class="plan-monthly">R$ 22,50 / mês</div>
+        <ul class="plan-features">
+          <li>Todos os canais FDH & 4K</li>
+          <li>Filmes e Séries completas</li>
+          <li>Suporte prioritário</li>
+          <li>1 tela simultânea</li>
+        </ul>
+        <a href="https://wa.me/5516994519479?text=Ol%C3%A1!%20Vi%20o%20site%20da%20OTIMA%20TV%20e%20quero%20o%20plano%20Bimestral%20de%20R%24%2045%2C00." target="_blank" class="btn-plan btn-plan-outline">ASSINAR AGORA</a>
+      </div>
+
+      <div class="price-card">
+        <span class="plan-icon">🔥</span>
+        <div class="plan-name">Trimestral</div>
+        <div class="plan-duration">90 dias de acesso</div>
+        <div class="plan-price"><span class="currency">R$</span><span class="amount">70</span></div>
+        <div class="plan-monthly">R$ 23,33 / mês</div>
+        <ul class="plan-features">
+          <li>Todos os canais FDH & 4K</li>
+          <li>Filmes e Séries completas</li>
+          <li>Suporte prioritário 24h</li>
+          <li>1 tela simultânea</li>
+        </ul>
+        <a href="https://wa.me/5516994519479?text=Ol%C3%A1!%20Vi%20o%20site%20da%20OTIMA%20TV%20e%20quero%20o%20plano%20Trimestral%20de%20R%24%2070%2C00." target="_blank" class="btn-plan btn-plan-outline">ASSINAR AGORA</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="badge-popular">🏆 Melhor Custo-Benefício</div>
+        <span class="plan-icon">💎</span>
+        <div class="plan-name" style="color:var(--gold-bright)">Anual</div>
+        <div class="plan-duration">365 dias de acesso</div>
+        <div class="plan-price gold"><span class="currency" style="color:var(--gold)">R$</span><span class="amount">220</span></div>
+        <div class="plan-monthly" style="color:var(--gold);opacity:0.7">Equivale a R$ 18,33 / mês</div>
+        <ul class="plan-features">
+          <li>Todos os canais FDH & 4K</li>
+          <li>Filmes e Séries completas</li>
+          <li>Suporte VIP 24/7</li>
+          <li>1 tela simultânea</li>
+          <li>CDN Premium dedicada</li>
+          <li>Economia de R$ 80 vs mensal</li>
+        </ul>
+        <a href="https://wa.me/5516994519479?text=Ol%C3%A1!%20Vi%20o%20site%20da%20OTIMA%20TV%20e%20quero%20o%20plano%20Anual%20de%20R%24%20220%2C00.%20Qual%20o%20pr%C3%B3ximo%20passo%3F" target="_blank" class="btn-plan btn-plan-solid">⚡ QUERO O MELHOR PLANO</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="test-section">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label">DEPOIMENTOS REAIS</div>
+      <h2 class="section-title">Quem já usa, <span class="gradient-text">não para.</span></h2>
+    </div>
+    <div class="test-grid fade-up">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Mudou completamente minha experiência. Nunca mais travou durante um jogo ao vivo. Vale muito a pena o plano anual!</p>
+        <div class="test-author"><div class="avatar avatar-1">MR</div><div><div class="author-name">Marcos Ribeiro</div><div class="author-loc">Ribeirão Preto · SP</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Assinei o plano trimestral e já renovei para o anual! A qualidade de imagem em 4K é impressionante. Recomendo demais.</p>
+        <div class="test-author"><div class="avatar avatar-2">JL</div><div><div class="author-name">Juliana Lima</div><div class="author-loc">São Paulo · SP</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Cancelei a TV a cabo e economizo mais de R$200 por mês. A OTIMA TV tem muito mais conteúdo e sem travamento nenhum.</p>
+        <div class="test-author"><div class="avatar avatar-3">CF</div><div><div class="author-name">Carlos Ferreira</div><div class="author-loc">Campinas · SP</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cdi-section">
+  <div class="container">
+    <div class="cdi-grid fade-up">
+      <div>
+        <div class="section-label">TECNOLOGIA EXCLUSIVA</div>
+        <h2 class="section-title">Sistema CDI<br><span class="gradient-text">Anti-Interrupções</span></h2>
+        <p class="section-sub" style="margin-bottom:2rem">Nossa tecnologia proprietária analisa e compensa instabilidades de conexão em tempo real — para que você nunca mais veja aquela tela de "carregando".</p>
+        <div class="cdi-features">
+          <div class="cdi-feat"><div class="feat-icon-wrap">🛡️</div><div class="feat-text"><h4>Buffer Inteligente</h4><p>Pré-carrega o conteúdo automaticamente, garantindo reprodução fluida mesmo com internet oscilante.</p></div></div>
+          <div class="cdi-feat"><div class="feat-icon-wrap">⚡</div><div class="feat-text"><h4>Servidores Dedicados 24/7</h4><p>Infraestrutura distribuída com múltiplos pontos de acesso para máxima estabilidade e velocidade.</p></div></div>
+          <div class="cdi-feat"><div class="feat-icon-wrap">🔄</div><div class="feat-text"><h4>Failover Automático</h4><p>Se um servidor falhar, você é redirecionado instantaneamente para outro — sem perceber a troca.</p></div></div>
+        </div>
+      </div>
+      <div class="cdi-visual">
+        <p class="chart-label">Estabilidade do Sinal</p>
+        <div class="cdi-bar-row"><span class="cdi-bar-label">IPTV Comum</span><div class="cdi-bar-track"><div class="cdi-bar-fill bar-bad"></div></div><span class="cdi-val">60%</span></div>
+        <div class="cdi-bar-row"><span class="cdi-bar-label">OTIMA TV CDI</span><div class="cdi-bar-track"><div class="cdi-bar-fill bar-good"></div></div><span class="cdi-val">99%</span></div>
+        <div class="chart-divider"></div>
+        <p class="chart-label">Tempo de Buffer</p>
+        <div class="cdi-bar-row"><span class="cdi-bar-label">IPTV Comum</span><div class="cdi-bar-track"><div class="cdi-bar-fill bar-bad-2"></div></div><span class="cdi-val">8s+</span></div>
+        <div class="cdi-bar-row"><span class="cdi-bar-label">OTIMA TV CDI</span><div class="cdi-bar-track"><div class="cdi-bar-fill bar-good-2"></div></div><span class="cdi-val">&lt;0.5s</span></div>
+        <div class="cdi-legend">
+          <span><span class="legend-dot" style="background:#ef4444"></span>Concorrente</span>
+          <span><span class="legend-dot" style="background:var(--purple-mid)"></span>OTIMA TV CDI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="devices-section">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label">COMPATIBILIDADE TOTAL</div>
+      <h2 class="section-title">Funciona em <span class="gradient-text">Qualquer Dispositivo</span></h2>
+    </div>
+    <div class="devices-grid fade-up">
+      <div class="device-card"><span class="d-icon">📺</span><span>Smart TV</span></div>
+      <div class="device-card"><span class="d-icon">📱</span><span>Android</span></div>
+      <div class="device-card"><span class="d-icon">🍎</span><span>iPhone / iPad</span></div>
+      <div class="device-card"><span class="d-icon">💻</span><span>Windows / Mac</span></div>
+      <div class="device-card"><span class="d-icon">🔌</span><span>Fire TV Stick</span></div>
+      <div class="device-card"><span class="d-icon">📦</span><span>MAG Box</span></div>
+      <div class="device-card"><span class="d-icon">🎮</span><span>Chromecast</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="container" style="padding:5.5rem 1.5rem">
+    <div class="section-label" style="justify-content:center">COMECE AGORA</div>
+    <h2 class="fade-up">Pronto para assistir<br><span class="gradient-text">sem travamentos?</span></h2>
+    <p class="fade-up">Ative seu acesso em menos de 5 minutos. Fale agora com a nossa equipe no WhatsApp.</p>
+    <a href="https://wa.me/5516994519479?text=Ol%C3%A1!%20Vi%20o%20site%20da%20OTIMA%20TV%20e%20quero%20o%20meu%20acesso%20agora." target="_blank" class="btn-hero" style="margin:0 auto; display:inline-flex;">💬&nbsp; FALAR NO WHATSAPP AGORA</a>
+    <div class="cta-meta">
+      <span>✓ Atendimento rápido</span>
+      <span>✓ Ativação imediata</span>
+      <span>✓ Sem burocracia</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">OTIMA TV</div>
+  <div class="footer-tagline">O entretenimento que você merece, sem travamentos.</div>
+  <div class="footer-contact">📞 <a href="https://wa.me/5516994519479" target="_blank">+55 16 99451-9479</a></div>
+  <div class="footer-bottom">© 2025 OTIMA TV · Todos os direitos reservados</div>
+</footer>
+
+<a href="https://wa.me/5516994519479?text=Ol%C3%A1!%20Vi%20o%20site%20da%20OTIMA%20TV%20e%20quero%20o%20meu%20acesso%20agora." target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  const statNums = document.querySelectorAll('.stat-number');
+  const numObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '0';
+        setTimeout(() => { e.target.style.transition = 'opacity 0.5s'; e.target.style.opacity = '1'; }, 100);
+        numObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(n => numObs.observe(n));
+</script>
+</body>
+</html>
